@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>💰 Expense Management System</h1>
+            <p>Track your spending, manage your finances</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Statistics Dashboard -->
+        <section class="stats-section">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card gradient-purple">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-content">
+                        <h3>Total Expenses</h3>
+                        <p class="stat-value" id="totalExpenses">₹0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card gradient-orange">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>Total Transactions</h3>
+                        <p class="stat-value" id="totalTransactions">0</p>
+                    </div>
+                </div>
+                <div class="stat-card gradient-green">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <h3>Top Category</h3>
+                        <p class="stat-value" id="topCategory">-</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Breakdown -->
+        <section class="category-section">
+            <h2>Spending by Category</h2>
+            <div class="category-grid" id="categoryBreakdown">
+                <!-- Categories will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Add Expense Form -->
+        <section class="form-section">
+            <h2>Add New Expense</h2>
+            <form id="expenseForm" class="expense-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" name="amount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="FOOD">🍔 Food</option>
+                            <option value="TRANSPORT">🚗 Transport</option>
+                            <option value="ENTERTAINMENT">🎬 Entertainment</option>
+                            <option value="BILLS">📄 Bills</option>
+                            <option value="HEALTHCARE">🏥 Healthcare</option>
+                            <option value="SHOPPING">🛍️ Shopping</option>
+                            <option value="TRAVEL">✈️ Travel</option>
+                            <option value="OTHER">📦 Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" name="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="CASH">💵 Cash</option>
+                            <option value="CREDIT_CARD">💳 Credit Card</option>
+                            <option value="DEBIT_CARD">💳 Debit Card</option>
+                            <option value="UPI">📱 UPI</option>
+                            <option value="NET_BANKING">🏦 Net Banking</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" maxlength="200" placeholder="Enter expense description">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="filter-section">
+            <h2>Filter Expenses</h2>
+            <div class="filter-controls">
+                <div class="form-group">
+                    <label for="filterCategory">Filter by Category</label>
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="FOOD">🍔 Food</option>
+                        <option value="TRANSPORT">🚗 Transport</option>
+                        <option value="ENTERTAINMENT">🎬 Entertainment</option>
+                        <option value="BILLS">📄 Bills</option>
+                        <option value="HEALTHCARE">🏥 Healthcare</option>
+                        <option value="SHOPPING">🛍️ Shopping</option>
+                        <option value="TRAVEL">✈️ Travel</option>
+                        <option value="OTHER">📦 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+                <button class="btn btn-secondary" onclick="applyFilters()">Apply Filters</button>
+                <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </section>
+
+        <!-- Expense List -->
+        <section class="expense-list-section">
+            <h2>Recent Expenses</h2>
+            <div class="expense-table-container">
+                <table class="expense-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Payment Method</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseTableBody">
+                        <!-- Expenses will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Expense Management System. Built with Spring Boot & Modern CSS</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+""
